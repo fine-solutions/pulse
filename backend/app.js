@@ -9,6 +9,7 @@ import { getTaskRouter } from './routes/task.js';
 import { getTeamRouter } from './routes/team.js';
 import { getUserRouter } from './routes/user.js';
 import authRouter from './routes/auth.js';
+import { createStatusEntity, createBaseStatuses } from './seeders/status.js';
 import { createUserEntity, createBaseUsers } from './seeders/user.js';
 import { createMemberEntity, createBaseMembers } from './seeders/member.js';
 import { createProjectEntity, createBaseProjects } from './seeders/project.js';
@@ -31,6 +32,9 @@ const connectionSettings = `postgres://${dbUser}:${dbPass}@${dbHost}:${dbPort}/$
 const db = postgres(connectionSettings);
 
 if (process.env.MODE === 'DEBUG') {
+  await createStatusEntity(db);
+  await createBaseStatuses(db);
+
   await createMemberEntity(db);
   await createBaseMembers(db);
   
