@@ -7,9 +7,8 @@ export async function createTargetEntity(db) {
 
 export async function createBaseTargets(db) {
   await createTarget(db, {
-    id: 1,
-    project: 0,
     title: 'Получить данные',
+    description: '',
     icon: '🔬',
     status: 0,
   });

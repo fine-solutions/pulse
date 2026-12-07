@@ -6,36 +6,40 @@ export async function createStatusEntity(db) {
 }
 
 export async function createBaseStatuses(db) {
-  await createStatus(db, {
-    title: 'Все',
-    color: 'black'
-  })
-  await createStatus(db, {
-    title: 'Назначено',
-    color: 'violet'
-  })
-  await createStatus(db, {
-    title: 'В работе',
-    color: 'yellow'
-  })
-  await createStatus(db, {
-    title: 'Бэклог',
-    color: 'black'
-  })
-  await createStatus(db, {
-    title: 'Выполнено',
-    color: 'green'
-  })
-  await createStatus(db, {
-    title: 'Путешествия',
-    color: 'violet'
-  })
-  await createStatus(db, {
-    title: 'Работа',
-    color: 'black'
-  })
-  await createStatus(db, {
-    title: 'Обучение',
-    color: 'green'
-  })
+  const statuses = [
+    {
+      title: 'Все',
+      color: 'black'
+    },
+    {
+      title: 'Назначено',
+      color: 'violet'
+    },
+    {
+      title: 'В работе',
+      color: 'yellow'
+    },
+    {
+      title: 'Бэклог',
+      color: 'black'
+    },
+    {
+      title: 'Выполнено',
+      color: 'green'
+    },
+    {
+      title: 'Путешествия',
+      color: 'violet'
+    },
+    {
+      title: 'Работа',
+      color: 'black'
+    },
+    {
+      title: 'Обучение',
+      color: 'green'
+    }
+]
+
+  statuses.forEach(async (s) => await createStatus(db, s));
 }
