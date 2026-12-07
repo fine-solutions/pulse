@@ -1,9 +1,9 @@
 export async function createTable(db) {
   return await db`
   CREATE TABLE IF NOT EXISTS statuses (
-    id serial PRIMARY KEY,
+    id bigserial PRIMARY KEY,
     title varchar(20) NOT NULL,
-    color varchar(20) NOT NULL,
+    color varchar(20) NOT NULL
   )`;
 }
 
@@ -12,13 +12,13 @@ export async function dropTable(db) {
 }
 
 export async function createStatus(db, statusInfo) {
-  const targets = await db`
-    INSERT INTO targets
+  const statuses = await db`
+    INSERT INTO statuses
       (title, color)
     values
       (${statusInfo.title}, ${statusInfo.color})
     returning title
   `;
   
-  return targets;
+  return statuses;
 }

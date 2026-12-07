@@ -1,12 +1,12 @@
 export async function createTable(db) {
   return await db`
   CREATE TABLE IF NOT EXISTS members (
-    id serial PRIMARY KEY,
+    id bigserial PRIMARY KEY,
     title varchar(120) NOT NULL,
     description varchar(360),
     image varchar(360),
     large varchar(360),
-    status int
+    status bigint
   )`;
 }
 
@@ -14,22 +14,19 @@ export async function dropTable(db) {
   return await db`DROP TABLE IF EXISTS members`;
 }
 
-export async function createMember(db, userInfo) {
-  if (!Object.hasOwn(userInfo, 'email') || !Object.hasOwn(userInfo, 'name')) {
-    return;
+export async function createMember(db, memberInfo) {
+  if (!Object.hasOwn(memberInfo, 'image')) {
+    memberInfo['image'] = 'default-member.png';
   }
-  if (!Object.hasOwn(userInfo, 'about')) {
-    userInfo['about'] = '';
-  }
-  if (!Object.hasOwn(userInfo, 'complexity')) {
-    userInfo['complexity'] = '';
+  if (!Object.hasOwn(memberInfo, 'large')) {
+    memberInfo['large'] = 'default-member-large.png';
   }
   const members = await db`
     INSERT INTO members
-      (email, name, about, complexity)
+      (title, description, image, large, status)
     values
-      (${userInfo.email}, ${userInfo.name}, ${userInfo.about}, ${userInfo.complexity})
-    returning name, email
+      (${memberInfo.title}, ${memberInfo.description}, ${memberInfo.image}, ${memberInfo.large}, ${memberInfo.status})
+    returning title, description
   `;
   
   return members;

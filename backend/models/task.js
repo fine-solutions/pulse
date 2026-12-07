@@ -1,14 +1,14 @@
 export async function createTable(db) {
   return await db`
   CREATE TABLE IF NOT EXISTS tasks (
-    id serial PRIMARY KEY,
+    id bigserial PRIMARY KEY,
     title varchar(120) NOT NULL,
     description varchar(360),
-    status int,
-    number int,
+    status bigint,
+    number integer,
     expire bigint,
-    matrix int,
-    complexity int
+    matrix integer,
+    complexity integer
   )`;
 }
 
@@ -16,22 +16,13 @@ export async function dropTable(db) {
   return await db`DROP TABLE IF EXISTS tasks`;
 }
 
-export async function createTask(db, userInfo) {
-  if (!Object.hasOwn(userInfo, 'email') || !Object.hasOwn(userInfo, 'name')) {
-    return;
-  }
-  if (!Object.hasOwn(userInfo, 'about')) {
-    userInfo['about'] = '';
-  }
-  if (!Object.hasOwn(userInfo, 'complexity')) {
-    userInfo['complexity'] = '';
-  }
+export async function createTask(db, taskInfo) {
   const tasks = await db`
     INSERT INTO tasks
-      (email, name, about, complexity)
+      (title, description, status, number, expire, matrix, complexity)
     values
-      (${userInfo.email}, ${userInfo.name}, ${userInfo.about}, ${userInfo.complexity})
-    returning name, email
+      (${taskInfo.title}, ${taskInfo.description}, ${taskInfo.status}, ${taskInfo.number}, ${taskInfo.expire}, ${taskInfo.matrix}, ${taskInfo.complexity})
+    returning title, description
   `;
   
   return tasks;

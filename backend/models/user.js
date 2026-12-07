@@ -1,7 +1,7 @@
 export async function createTable(db) {
   return await db`
   CREATE TABLE IF NOT EXISTS users (
-    id serial PRIMARY KEY,
+    id bigserial PRIMARY KEY,
     email varchar(40) NOT NULL UNIQUE,
     name varchar(120) NOT NULL,
     about varchar(360),

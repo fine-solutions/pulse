@@ -1,11 +1,11 @@
 export async function createTable(db) {
   return await db`
   CREATE TABLE IF NOT EXISTS projects (
-    id serial PRIMARY KEY,
+    id bigserial PRIMARY KEY,
     title varchar(120) NOT NULL,
     description varchar(360),
-    icon VARCHAR(1),
-    status int
+    icon VARCHAR(4),
+    status bigint
   )`;
 }
 
@@ -13,22 +13,16 @@ export async function dropTable(db) {
   return await db`DROP TABLE IF EXISTS projects`;
 }
 
-export async function createProject(db, userInfo) {
-  if (!Object.hasOwn(userInfo, 'email') || !Object.hasOwn(userInfo, 'name')) {
-    return;
-  }
-  if (!Object.hasOwn(userInfo, 'about')) {
-    userInfo['about'] = '';
-  }
-  if (!Object.hasOwn(userInfo, 'complexity')) {
-    userInfo['complexity'] = '';
+export async function createProject(db, projectInfo) {
+  if (!Object.hasOwn(projectInfo, 'icon')) {
+    projectInfo['icon'] = '🚀';
   }
   const projects = await db`
     INSERT INTO projects
-      (email, name, about, complexity)
+      (title, description, icon, status)
     values
-      (${userInfo.email}, ${userInfo.name}, ${userInfo.about}, ${userInfo.complexity})
-    returning name, email
+      (${projectInfo.title}, ${projectInfo.description}, ${projectInfo.icon}, ${projectInfo.status})
+    returning title, description
   `;
   
   return projects;
